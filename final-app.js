@@ -1,7 +1,7 @@
 (()=>{
 const API='https://ugegvghnsklwoxowrjjs.supabase.co/rest/v1',KEY='sb_publishable_0eIB3Y52hhHA0jPaT5ADkw_K3XPtYXF',H={'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates,return=minimal'};
 const req=async(path,method='GET',body)=>{const {data}=await window.checknameAuth.client.auth.getSession();const r=await fetch(API+path,{method,headers:{...H,Authorization:'Bearer '+data.session.access_token},...(body?{body:JSON.stringify(body)}:{})});if(!r.ok)throw Error(`Cloud error ${r.status}`);const t=await r.text();return t?JSON.parse(t):null};
-let members=[],history=[],draft=null,chosen=null,view='overview',activeCount=0;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let members=[],history=[],draft=null,chosen=[],view='overview',activeCount=0;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const main=document.querySelector('.main'),side=document.querySelector('.sidebar');
 const css=document.createElement('style');css.textContent=`.nav{cursor:pointer}.nav:hover{background:#ffffff0a}.fview{display:none}.fview.on{display:block}.fscan{max-width:820px;margin:28px auto;padding:25px}.fdrop{padding:65px 20px;text-align:center;border:1px dashed #8190a5;border-radius:15px}.fdrop.drag{border-color:#8ff0cb;background:#8ff0cb12}.fstats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.fstat{padding:20px}.fstat b{font-size:27px;display:block;margin:12px 0}.fcols{display:grid;grid-template-columns:1fr 1fr;gap:14px}.fcard{padding:18px;margin:12px 0}.fmodal{position:fixed;inset:0;background:#03060cdd;backdrop-filter:blur(10px);z-index:60;display:none;place-items:center;padding:20px}.fmodal.on{display:grid}.fbox{width:min(850px,96vw);max-height:92vh;overflow:auto;padding:22px}.fnames{max-height:34vh;overflow:auto;line-height:2;font-size:12px}.fgreen{color:#8ff0bd}.fred{color:#ff929b}.fdel{background:#bd3544;color:#fff;border:1px solid #ff929b;border-radius:8px;padding:7px 12px}.fedit{padding:9px 11px;background:#0d121a;border:1px solid #536074;border-radius:8px;color:white;font-size:14px}.fstatus{border:1px solid #43b982;border-radius:20px;padding:7px 10px;background:#123526;color:#9bf0c1;cursor:pointer}.fstatus.off{color:#ff9aa4;background:#3a171d;border-color:#d54a59}.frow{padding:10px;border-bottom:1px solid #ffffff15}.fmuted{color:#8e99ab;font-size:12px}.addmodal{position:fixed;inset:0;z-index:80;display:none;place-items:center;background:#03060cdd;backdrop-filter:blur(10px);padding:20px}.addmodal.on{display:grid}.addbox{width:min(420px,95vw);padding:24px}.addbox input{width:100%;margin:12px 0 18px;padding:12px;border:1px solid #536074;border-radius:9px;background:#0c1119;color:white;font-size:14px}.member-table td,.member-table th{font-size:14px;padding:13px 11px}.member-table th{font-size:11px}@media(max-width:700px){.fstats{grid-template-columns:1fr 1fr}.fcols{grid-template-columns:1fr}}`;document.head.append(css);
 main.innerHTML=`<div class="top"><div class="crumb">Workspace / <b id="fcrumb">Overview</b></div><span class="muted">Shared workspace</span></div>
@@ -20,9 +20,50 @@ function overview(){window.updateAdminOverview?.(history,activeCount);const acti
 function drawMembers(){const q=(document.querySelector('#fsearch')?.value||'').toLowerCase();document.querySelector('#frows').innerHTML=members.map((m,i)=>({...m,idx:i})).filter(m=>m.name.toLowerCase().includes(q)).map(m=>`<tr><td><input class="fedit" data-name="${m.idx}" value="${esc(m.name)}"></td><td>${esc(m.createdAt||'—')}</td><td><button class="fstatus ${m.active===false?'off':''}" data-active="${m.idx}">${m.active===false?'Inactive':'Active'}</button></td><td><button class="fdel" data-del="${m.idx}" aria-label="กดสองครั้งเพื่อลบสมาชิก" title="กดสองครั้งเพื่อลบ">🗑 ลบ</button></td></tr>`).join('')||'<tr><td colspan="4" class="empty">ไม่มีรายชื่อ</td></tr>';document.querySelectorAll('[data-name]').forEach(i=>i.onchange=async()=>{members[+i.dataset.name].name=i.value.trim();await saveMember(members[+i.dataset.name])});document.querySelectorAll('[data-active]').forEach(b=>b.onclick=async()=>{let m=members[+b.dataset.active];m.active=m.active===false;await saveMember(m)});document.querySelectorAll('[data-del]').forEach(b=>{let armed=false,timer; b.onclick=async()=>{if(!armed){armed=true;b.textContent='กดอีกครั้งเพื่อลบ';timer=setTimeout(()=>{armed=false;b.textContent='🗑 ลบ'},850);return}clearTimeout(timer);b.disabled=true;const m=members[+b.dataset.del];try{await req('/members?id=eq.'+encodeURIComponent(m.id),'DELETE');members=members.filter(x=>x.id!==m.id);drawMembers();overview()}catch(e){b.disabled=false;b.textContent='🗑 ลบ';armed=false;window.checknameAlert(e.message)}}})}
 async function saveMember(m){await req('/members?on_conflict=id','POST',{id:String(m.id),name:m.name,created_at:m.createdAt||new Date().toLocaleDateString(),active:m.active!==false});drawMembers();overview()};document.querySelector('#fsearch').oninput=drawMembers;
 document.querySelector('#fadd').onclick=async()=>{const name=await window.checknamePrompt('ชื่อสมาชิก');if(name?.trim()){const m={id:'M-'+crypto.randomUUID(),name:name.trim(),createdAt:new Date().toLocaleDateString(),active:true};await saveMember(m);members.push(m);drawMembers();overview()}};
-document.querySelector('#fimgbtn').onclick=()=>document.querySelector('#fimg').click();document.querySelector('#fimg').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=await window.recognizeEnglish(f);const value=await window.checknamePrompt('ตรวจแก้ OCR ก่อนนำเข้า (หนึ่งชื่อต่อบรรทัด) · Confidence '+Math.round(data.confidence)+'%',data.text.split(/\r?\n/).map(x=>x.trim()).filter(x=>x.length>2).join('\n'),true);if(value!==null)for(const n of value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)){if(!members.some(m=>m.name.toLowerCase()===n.toLowerCase()))await saveMember({id:'M-'+crypto.randomUUID(),name:n,createdAt:new Date().toLocaleDateString(),active:true})}await load()}catch(err){window.checknameAlert('OCR ล้มเหลว: '+err.message)}e.target.value=''};
-const input=document.querySelector('#finput'),drop=document.querySelector('#fdrop');document.querySelector('#fbrowse').onclick=()=>input.click();input.onchange=()=>pick(input.files[0]);function pick(f){if(!f)return;chosen=f;const p=document.querySelector('#fpreview');p.src=URL.createObjectURL(f);p.style.display='block';document.querySelector('#fname').textContent=f.name;document.querySelector('#fscanbtn').disabled=false}drop.ondragover=e=>{e.preventDefault();drop.classList.add('drag')};drop.ondragleave=()=>drop.classList.remove('drag');drop.ondrop=e=>{e.preventDefault();pick(e.dataTransfer.files[0])};
-document.querySelector('#fscanbtn').onclick=async()=>{if(!chosen)return;const b=document.querySelector('#fscanbtn');b.disabled=true;b.textContent='กำลังอ่าน OCR…';try{const {present,absent,unknown,confidence}=await window.scanEnglishNames(chosen,members);draft={present,absent,unknown};document.querySelector('#fp-list').innerHTML=present.map((n,i)=>`<div class="frow"><input class="fedit" data-p="${i}" value="${esc(n)}"></div>`).join('')||'—';document.querySelector('#fa-list').innerHTML=absent.map((n,i)=>`<div class="frow"><input class="fedit" data-a="${i}" value="${esc(n)}"></div>`).join('')||'—';document.querySelector('#funknown').textContent='OCR confidence '+Math.round(confidence)+'%'+(unknown.length?' · ข้อความที่ไม่จับคู่: '+unknown.join(' · '):'');document.querySelector('#freview').classList.add('on')}catch(e){window.checknameAlert('OCR ไม่สำเร็จ: '+e.message)}finally{b.disabled=false;b.textContent='Scan รายชื่อ'}};
+document.querySelector('#fimgbtn').onclick=()=>document.querySelector('#fimg').click();
+window.importCheckNameImages=async files=>{
+ if(!files.length)return;
+ const results=[];
+ for(const f of files){const r=await window.recognizeEnglish(f);results.push(r)}
+ const confidence=results.reduce((n,r)=>n+r.confidence,0)/results.length;
+ const value=await window.checknamePrompt('ตรวจแก้ OCR ก่อนนำเข้า · '+files.length+' ภาพ · Confidence '+Math.round(confidence)+'%',results.map(r=>r.text).join('\n'),true);
+ if(value===null)return false;
+ const existing=new Set(members.map(m=>m.name.toLowerCase()));
+ for(const name of value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)){
+  if(existing.has(name.toLowerCase()))continue;
+  const m={id:'M-'+crypto.randomUUID(),name,createdAt:new Date().toLocaleDateString(),active:true};
+  await saveMember(m);members.push(m);existing.add(name.toLowerCase());
+ }
+ await load();return true;
+};
+document.querySelector('#fimg').onchange=async e=>{const files=[...e.target.files];e.target.value='';try{await window.importCheckNameImages(files)}catch(err){window.checknameAlert('OCR ล้มเหลว: '+err.message)}};
+const input=document.querySelector('#finput'),drop=document.querySelector('#fdrop');input.multiple=true;
+document.querySelector('#fbrowse').onclick=()=>input.click();
+const gallery=document.createElement('div');gallery.className='image-queue';document.querySelector('#fpreview').after(gallery);
+input.onchange=()=>{pick([...input.files]);input.value=''};
+function pick(files){chosen.push(...files.filter(f=>f?.type.startsWith('image/')));drawQueue()}
+function drawQueue(){
+ gallery.replaceChildren();
+ chosen.forEach((f,i)=>gallery.append(window.makeImageTile(f,()=>{chosen.splice(i,1);drawQueue()})));
+ document.querySelector('#fname').textContent=chosen.length?chosen.length+' ภาพที่เลือก':'';
+ document.querySelector('#fscanbtn').disabled=!chosen.length;
+}
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('drag')};
+drop.ondragleave=()=>drop.classList.remove('drag');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('drag');pick([...e.dataTransfer.files])};
+document.querySelector('#fscanbtn').onclick=async()=>{
+ if(!chosen.length)return;const files=chosen.slice(),b=document.querySelector('#fscanbtn');b.disabled=true;
+ try{
+  const results=[];for(const [i,f] of files.entries()){b.textContent='OCR '+(i+1)+'/'+files.length+'…';results.push(await window.scanEnglishNames(f,members))}
+  const present=[...new Set(results.flatMap(r=>r.present))],absent=[...new Set(results.flatMap(r=>r.absent))].filter(n=>!present.includes(n)),unknown=[...new Set(results.flatMap(r=>r.unknown))],confidence=results.reduce((n,r)=>n+r.confidence,0)/results.length;
+  draft={present,absent,unknown};
+  document.querySelector('#fp-list').innerHTML=present.map((n,i)=>'<div class="frow"><input class="fedit" data-p="'+i+'" value="'+esc(n)+'"></div>').join('')||'—';
+  document.querySelector('#fa-list').innerHTML=absent.map((n,i)=>'<div class="frow"><input class="fedit" data-a="'+i+'" value="'+esc(n)+'"></div>').join('')||'—';
+  document.querySelector('#funknown').textContent='OCR confidence '+Math.round(confidence)+'%'+(unknown.length?' · ข้อความที่จับคู่ไม่ได้: '+unknown.join(' · '):'');
+  document.querySelector('#freview').classList.add('on');
+ }catch(e){window.checknameAlert('OCR ไม่สำเร็จ: '+e.message)}
+ finally{b.disabled=!chosen.length;b.textContent='Scan รายชื่อ'}
+};
 document.querySelector('#fcancel').onclick=()=>{draft=null;document.querySelector('#freview').classList.remove('on')};document.querySelector('#fconfirm').onclick=async()=>{if(!draft)return;draft.present=[...document.querySelectorAll('[data-p]')].map(x=>x.value.trim()).filter(Boolean);draft.absent=[...document.querySelectorAll('[data-a]')].map(x=>x.value.trim()).filter(Boolean);try{const r={id:crypto.randomUUID(),scanned_at:new Date().toISOString(),present:draft.present,absent:draft.absent};await req('/scan_history','POST',r);history.unshift({id:r.id,date:new Date(r.scanned_at).toLocaleString(),present:r.present,absent:r.absent});draft=null;document.querySelector('#freview').classList.remove('on');overview();go('history')}catch(e){window.checknameAlert('บันทึกไม่สำเร็จ: '+e.message)}};
 let calendarDate=new Date(),selectedDay='',calendarRows=[],calendarRequest=0;
 const dayKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;

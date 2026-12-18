@@ -1,0 +1,85 @@
+html[data-theme=dark]{
+ --mono-bg:#111;--mono-side:#161616;--mono-panel:#1d1d1d;--mono-raised:#262626;--mono-input:#171717;
+ --mono-border:#383838;--mono-text:#f1f1f1;--mono-muted:#aaa;--mono-accent:#eee;--mono-on:#171717;--mono-soft:#303030;
+}
+html[data-theme=light]{
+ --mono-bg:#f5f5f5;--mono-side:#fff;--mono-panel:#fff;--mono-raised:#f1f1f1;--mono-input:#fafafa;
+ --mono-border:#d8d8d8;--mono-text:#191919;--mono-muted:#606060;--mono-accent:#222;--mono-on:#fff;--mono-soft:#e8e8e8;
+}
+html[data-theme] body,html[data-theme] .app,html[data-theme] .main{background:var(--mono-bg)!important;color:var(--mono-text)!important}
+html[data-theme] .sidebar{background:var(--mono-side)!important;border-color:var(--mono-border)!important;color:var(--mono-text)!important}
+html[data-theme] body .glass{background:var(--mono-panel)!important;border-color:var(--mono-border)!important;box-shadow:0 3px 12px #0000000c!important;color:var(--mono-text)}
+html[data-theme] .brandicon,html[data-theme] .footer-mark{background:var(--mono-accent)!important;color:var(--mono-on)!important;box-shadow:none!important}
+html[data-theme] .sidebar .nav{color:var(--mono-muted)!important;background:transparent!important;box-shadow:none!important}
+html[data-theme] .sidebar .nav:hover{background:var(--mono-soft)!important;color:var(--mono-text)!important}
+html[data-theme] .sidebar .nav.active{background:var(--mono-soft)!important;color:var(--mono-text)!important;box-shadow:inset 3px 0 var(--mono-accent)!important}
+html[data-theme] .sidebar .nav .ic,html[data-theme] .sidebar .nav.active .ic{color:var(--mono-text)!important;background:transparent!important}
+html[data-theme] .sidebar .nav.active::before{background:radial-gradient(ellipse at 10% 50%,#8883,transparent 75%)}
+html[data-theme] .sidebar .nav.active::after,html[data-theme] .cn-light-layer::after{background:linear-gradient(90deg,transparent,#aaa3,#fff4,transparent)}
+html[data-theme] .cn-light-layer::before{background:radial-gradient(230px circle at var(--cn-x,50%) var(--cn-y,50%),#aaa3,transparent 72%);box-shadow:inset 0 0 0 1px #9997}
+html[data-theme] .cn-scene-light i{background:linear-gradient(90deg,transparent,#aaa2,#fff4,#aaa2,transparent)}
+html[data-theme] body .button:not(.secondary){background:var(--mono-accent)!important;color:var(--mono-on)!important;box-shadow:none!important;border-color:var(--mono-accent)!important}
+html[data-theme] body .button.secondary,html[data-theme] .dashboard-theme-toggle,html[data-theme] .dashboard-footer button{background:var(--mono-raised)!important;color:var(--mono-text)!important;border:1px solid var(--mono-border)!important;box-shadow:none!important}
+html[data-theme] .fdrop,html[data-theme] .upload,html[data-theme] .calendar-day,html[data-theme] .workspace-banner,html[data-theme] .account-create-panel{background:var(--mono-raised)!important;border-color:var(--mono-border)!important;color:var(--mono-text)!important}
+html[data-theme] .calendar-day.selected,html[data-theme] .calendar-day:hover,html[data-theme] .fdrop.drag{background:var(--mono-soft)!important;border-color:var(--mono-accent)!important}
+html[data-theme] body input:not([type=checkbox]),html[data-theme] body select,html[data-theme] body textarea{background:var(--mono-input)!important;color:var(--mono-text)!important;border-color:var(--mono-border)!important}
+html[data-theme] body input::placeholder,html[data-theme] body textarea::placeholder{color:var(--mono-muted)!important;opacity:1}
+html[data-theme] body :is(h1,h2,h3,h4,b,strong,.cardtitle,.account-identity strong,.account-section-title h2,.account-metric strong,.admin-table td,.crumb b,.account-edit-dialog h2){color:var(--mono-text)!important}
+html[data-theme] body :is(.subtitle,.muted,.fmuted,.carddesc,.navlabel,.crumb,.admin-stat-label,.admin-legend,.admin-empty,.account-section-title p,.account-metric span,.account-form-grid label,.account-edit-dialog label,.workspace-settings-note,.clipboard-hint,.calendar-week,.account-search,.account-empty,.account-metric span:not(.account-metric-icon)){color:var(--mono-muted)!important}
+html[data-theme] body :is(.table td,.table th,.admin-table th,.calendar-day small,.account-role-badge,.account-count-pill,.workspace-banner,.accounts-eyebrow,.account-metric span,.account-permission-row,.fmuted,.fedit,.account-chip,.account-delete,.fred,.fgreen,.missing,.match){color:var(--mono-text)!important}
+html[data-theme] body :is(.account-avatar,.account-metric-icon,.account-permission-icon,.account-role-badge,.account-count-pill,.admin-stat-icon,.workspace-icon-preview,.staticon,.miniavatar){background:var(--mono-soft)!important;color:var(--mono-text)!important;border-color:var(--mono-border)!important}
+html[data-theme] .account-permission-row input:checked{background:var(--mono-accent)!important}
+html[data-theme] .account-permission-row input:before{background:var(--mono-on)!important}
+html[data-theme] .account-edit-dialog,html[data-theme] .ui-dialog .glass{background:var(--mono-panel)!important;color:var(--mono-text)!important;border-color:var(--mono-border)!important}
+html[data-theme] .account-delete,html[data-theme] .fdel,html[data-theme] .fstatus{background:var(--mono-soft)!important;color:var(--mono-text)!important;border-color:var(--mono-border)!important}
+html[data-theme] .fstatus.off{border-style:dashed!important}
+html[data-theme] .admin-ring{background:conic-gradient(var(--mono-accent) 0%,var(--mono-accent) var(--present-pct),#8886 var(--present-pct),#8886 100%)!important}
+html[data-theme] .admin-ring-inner{background:var(--mono-panel)!important}
+html[data-theme] .admin-stat-line{background:var(--mono-soft)!important}
+html[data-theme] .admin-stat-line i,html[data-theme] .fstat:after{background:var(--mono-accent)!important}
+html[data-theme] .admin-legend i{background:var(--mono-accent)!important}
+html[data-theme] .admin-legend span:last-child i{background:#888!important}
+html[data-theme] .auth-screen{background:var(--mono-bg)!important}
+html[data-theme] .top-account{background:var(--mono-panel)!important;border-color:var(--mono-border)!important;color:var(--mono-text)!important;box-shadow:none!important}
+html[data-theme] .sidebar .navlabel{color:var(--mono-muted)!important}
+.dashboard-nav-group{margin-top:16px}
+.dashboard-nav-group:first-of-type{margin-top:0}
+.dashboard-nav-bottom{margin-top:auto;padding-top:18px}
+.dashboard-nav-bottom .workspace-settings-nav{margin:0;padding:0}
+.dashboard-header{display:flex!important;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-color:var(--mono-border)!important}
+.dashboard-header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+html[data-theme] .dashboard-header .top-account{position:static!important;padding:4px 7px;display:flex;align-items:center;gap:7px;z-index:auto}
+.dashboard-theme-toggle{display:inline-flex;align-items:center;gap:7px;border-radius:9px;padding:8px 10px;cursor:pointer;font:inherit;font-size:12px}
+.dashboard-theme-toggle svg{width:17px;height:17px}
+html[data-theme] .main{display:flex;flex-direction:column}
+.dashboard-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:auto;padding:32px 0 4px;color:var(--mono-muted)}
+.dashboard-footer:before{content:"";display:block;width:100%;height:1px;background:var(--mono-border)}
+.dashboard-footer-brand,.dashboard-footer-actions{display:flex;align-items:center;gap:9px}
+.dashboard-footer-brand{color:var(--mono-text);font-weight:600;font-size:13px}
+.dashboard-footer-brand small{display:block;color:var(--mono-muted);font-weight:400;font-size:11px}
+.footer-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:9px}
+.dashboard-footer-actions{flex-wrap:wrap}
+.dashboard-footer button{border-radius:8px;padding:6px 9px;font:inherit;font-size:11px;cursor:pointer}
+.image-queue,.paste-actions{display:flex;gap:9px;flex-wrap:wrap}
+.image-queue{margin:10px 0}
+.image-tile{position:relative;width:108px;height:78px;border:1px solid var(--mono-border);border-radius:9px;overflow:hidden}
+.image-tile img{width:100%;height:100%;object-fit:cover}
+.image-tile button{position:absolute;right:3px;top:3px;border:0;border-radius:6px;background:#222;color:white;cursor:pointer;font-size:16px;line-height:1;padding:3px 6px}
+.member-image-queue{margin:14px 0;padding:14px;border:1px solid var(--mono-border);border-radius:10px}
+.member-image-queue[hidden]{display:none!important}
+.queue-heading,.clipboard-hint{color:var(--mono-muted);font-size:12px}
+#f-members .toolbar{flex-wrap:wrap}
+@media(max-width:850px){.dashboard-nav-group .navlabel{display:none}.dashboard-nav-group{margin-top:9px}.dashboard-nav-bottom{margin-top:auto}.dashboard-header-actions{gap:5px}.dashboard-theme-toggle span{display:none}}
+@media(max-width:600px){.dashboard-header{align-items:flex-start}.dashboard-footer{padding-top:22px}.dashboard-footer-actions{gap:5px}}
+
+html[data-theme]{--bg:var(--mono-bg);--panel:var(--mono-panel);--line:var(--mono-border);--text:var(--mono-text);--muted:var(--mono-muted);--blue:var(--mono-accent);--mint:var(--mono-accent);--pink:var(--mono-muted);--gold:var(--mono-muted)}
+html[data-theme] .accounts-page{--ap-border:var(--mono-border);--ap-muted:var(--mono-muted);--ap-blue:var(--mono-text);--ap-input:var(--mono-input)}
+html[data-theme] .account-search{background:var(--mono-input)!important;border-color:var(--mono-border)!important}
+html[data-theme] .account-search input{background:transparent!important;border:0!important}
+html[data-theme] .workspace-banner-mark,html[data-theme] .workspace-settings-note,html[data-theme] .account-edit-error,html[data-theme] .auth-message{color:var(--mono-muted)!important}
+html[data-theme] .review-grip,html[data-theme] .review-move,html[data-theme] .calendar-select select,html[data-theme] .account-create-panel{background:var(--mono-raised)!important;color:var(--mono-text)!important;border-color:var(--mono-border)!important}
+html[data-theme] .account-permission-row input{background:var(--mono-soft)}
+html[data-theme] .account-permission-row input:checked{background:var(--mono-accent)!important}
+html[data-theme] .account-permission-row input:before{background:var(--mono-on)!important}
+html[data-theme] .sidebar .brand,html[data-theme] .main .top,html[data-theme] .account-entry,html[data-theme] .account-permission-row{border-color:var(--mono-border)!important}
+html[data-theme] .brandicon img{filter:grayscale(1)}
