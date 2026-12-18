@@ -10,6 +10,7 @@ body{background:radial-gradient(ellipse at 82% 0%,#393f50 0,transparent 38%),rad
 .fstat{position:relative;overflow:hidden}.fstat:after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#519dff,transparent)}
 .glass,.nav,.button,.fstatus{transition:background .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s ease!important}
 .glass:hover{border-color:#80adff38!important}.button:hover{transform:translateY(-1px);filter:brightness(1.07)}.button:active{transform:translateY(0)}
+.button,.nav{transition:transform .2s ease,background .2s ease,box-shadow .2s ease,color .2s ease!important}.button{position:relative;overflow:hidden}.button:active,.nav:active{transform:scale(.97)}.ui-ripple{position:absolute;border-radius:50%;pointer-events:none;background:#ffffff65;transform:translate(-50%,-50%) scale(0);animation:ripple .55s ease-out forwards}@keyframes ripple{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
 .sidebar .nav:hover{box-shadow:inset 2px 0 #74aaff80}.fstat:after{background-size:200% 100%;animation:stat-light 9s ease-in-out infinite}
 @keyframes stat-light{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .ui-dialog .glass,.fmodal.on .fbox,.manage-overlay.on .manage-box,.auth-overlay.on .auth-panel{animation:dialog-in .22s ease-out}
@@ -33,4 +34,6 @@ function dialog(title,message,value,multiline,allowCancel){return new Promise(re
 window.checknameAlert=message=>dialog('แจ้งเตือน',String(message),undefined,false,false);
 window.checknamePrompt=(message,value='',multiline=false)=>dialog('ตรวจสอบข้อมูล',message,value,multiline,true);
 window.checknameConfirm=(title,message)=>dialog(title,message,undefined,false,true);
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=b.getBoundingClientRect(),size=Math.max(r.width,r.height)*2,ink=document.createElement('span');ink.className='ui-ripple';Object.assign(ink.style,{width:size+'px',height:size+'px',left:(e.clientX-r.left)+'px',top:(e.clientY-r.top)+'px'});b.append(ink);ink.addEventListener('animationend',()=>ink.remove(),{once:true});setTimeout(()=>ink.remove(),700)});
+document.addEventListener('click',e=>{if(!e.target.closest('.nav[data-route-id]:not([data-route-id="accounts"]),[data-route]')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;requestAnimationFrame(()=>{const page=document.querySelector('.fview.on');if(page)page.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:260,easing:'cubic-bezier(.2,.7,.2,1)'})})});
 })();
