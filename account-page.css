@@ -1,0 +1,61 @@
+.accounts-page{--ap-border:#414a60;--ap-muted:#a9b4ca;--ap-blue:#70b8ff;--ap-input:#222839;max-width:1440px;margin:0 auto}
+.accounts-page .accounts-heading{align-items:center;margin:0 0 24px;gap:18px}
+.accounts-eyebrow{display:flex;align-items:center;gap:7px;color:var(--ap-blue);font-size:10px;letter-spacing:1.6px;font-weight:700;margin-bottom:8px}
+.accounts-eyebrow svg,.account-add-toggle svg,.account-metric-icon svg,.account-permission-icon svg,.account-search svg{width:18px;height:18px;flex:none}
+.accounts-page .account-add-toggle{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:11px 16px}
+.accounts-page .account-page-card{padding:clamp(16px,1.6vw,26px);min-width:0}
+.account-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.account-metric{display:flex;align-items:center;gap:12px;min-width:0;padding:4px 10px;border-right:1px solid var(--ap-border)}
+.account-metric:last-child{border-right:0}
+.account-metric-icon,.account-permission-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;color:#8ac8ff;background:#198fff20;flex:none}
+.account-metric:nth-child(2) .account-metric-icon{color:#f5c27f;background:#f5ae6220}
+.account-metric:nth-child(3) .account-metric-icon{color:#c3abff;background:#9c7aff24}
+.account-metric:nth-child(4) .account-metric-icon{color:#79dbbb;background:#3bc69f20}
+.account-metric span:not(.account-metric-icon){display:block;color:var(--ap-muted);font-size:12px}
+.account-metric strong{display:block;color:#f2f6ff;font-size:25px;line-height:1.2;font-weight:700}
+.accounts-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,320px);align-items:start;gap:18px}
+.accounts-layout.without-permissions{grid-template-columns:minmax(0,1fr)}
+.account-section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.account-section-title h2,.account-edit-dialog h2{font-size:19px;letter-spacing:-.35px;margin:0;color:#f2f5ff}
+.account-section-title p{font-size:12px;color:var(--ap-muted);margin:5px 0 0}
+.account-count-pill,.account-role-badge{font-size:11px;font-weight:600;border-radius:20px;padding:5px 10px;background:#70b8ff1b;color:#9bccff;white-space:nowrap}
+.account-filters{display:flex;gap:9px;align-items:center;margin:0 0 12px;flex-wrap:wrap}
+.account-search{display:flex;align-items:center;gap:9px;flex:1;min-width:150px;padding:0 11px;border:1px solid var(--ap-border);border-radius:10px;background:var(--ap-input);color:var(--ap-muted)}
+.account-search input{width:100%;min-width:0;background:transparent;border:0;outline:0;padding:10px 0;color:#eef3ff;font:inherit}
+.account-search:focus-within,.accounts-page input:focus-visible,.accounts-page select:focus-visible,.account-edit-dialog input:focus-visible{outline:2px solid #70b8ff;outline-offset:2px}
+.accounts-page select,.account-edit-dialog input,.account-form-grid input{background:var(--ap-input,#222839);border:1px solid var(--ap-border,#414a60);border-radius:9px;color:#e9effc;padding:9px 11px;font:inherit}
+.accounts-page select{font-size:12px;cursor:pointer}
+.account-entry{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #ffffff12}
+.account-entry:last-child{border-bottom:0}
+.account-avatar{display:grid;place-items:center;width:39px;height:39px;flex:none;border:1px solid #70b8ff35;border-radius:12px;background:#70b8ff18;color:#a3d4ff;font-weight:700;font-size:13px}
+.account-avatar[data-role=dev]{background:#a38aff20;color:#c8b7ff;border-color:#a38aff40}
+.account-avatar[data-role=admin]{background:#ffc0781c;color:#ffd29b;border-color:#ffc07835}
+.account-identity{flex:1;min-width:0;display:flex;align-items:flex-start;flex-direction:column;gap:4px}
+.account-identity strong{font-size:15px;overflow-wrap:anywhere;color:#f0f4ff}
+.account-role-badge{padding:2px 8px;text-transform:capitalize}
+.account-role-badge[data-role=dev]{background:#a38aff20;color:#c8b7ff}
+.account-role-badge[data-role=admin]{background:#ffc0781c;color:#ffd29b}
+.account-actions,.account-form-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.account-delete{border:1px solid #d85c6d55;border-radius:8px;background:#e85e7220;color:#ff9eaa;padding:8px 11px;font:inherit;font-size:12px;cursor:pointer}
+.account-delete:hover{background:#e85e7238}
+.account-create-panel{padding:15px;margin-bottom:16px;border:1px solid #70b8ff42;border-radius:12px;background:#159cff0b}
+.account-create-panel[hidden]{display:none!important}
+.account-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.account-form-grid label,.account-edit-dialog label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:#b9c5da}
+.account-form-grid input{width:100%;min-width:0}
+.account-form-actions{justify-content:flex-end;margin-top:12px}
+.account-feedback,.account-edit-error{color:#ff9eaa;font-size:13px;overflow-wrap:anywhere}
+.account-feedback:empty,.account-edit-error:empty{display:none}
+.account-empty{padding:24px 8px;text-align:center;color:var(--ap-muted);font-size:13px}
+.account-permissions .account-permission-icon{margin-bottom:12px}
+.account-permission-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #ffffff12;padding:12px 0;text-transform:capitalize;font-size:14px}
+.account-permission-row input{appearance:none;width:36px;height:21px;border-radius:20px;background:#4a5366;cursor:pointer;position:relative;flex:none;transition:background .2s}
+.account-permission-row input:checked{background:#208ee8}
+.account-permission-row input:before{content:"";position:absolute;width:15px;height:15px;top:3px;left:3px;border-radius:50%;background:white;transition:transform .2s}
+.account-permission-row input:checked:before{transform:translateX(15px)}
+.account-permission-row input:disabled{opacity:.55;cursor:default}
+.account-edit-dialog{width:min(420px,94vw);padding:24px;border:1px solid #49546a;border-radius:16px;background:#2b3041;color:#eef3ff;box-shadow:0 20px 70px #0006}
+.account-edit-dialog::backdrop{background:#080c17aa;backdrop-filter:blur(5px)}
+.account-edit-dialog label{margin-top:15px}
+@media(max-width:1150px){.accounts-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.account-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.account-metric:nth-child(2){border-right:0}.account-entry{flex-wrap:wrap}.account-actions{width:100%;justify-content:flex-end}.account-form-grid{grid-template-columns:1fr}.accounts-page .accounts-heading{align-items:flex-start}.account-metric{padding:3px;gap:7px}}
