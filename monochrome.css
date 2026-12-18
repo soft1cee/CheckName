@@ -144,3 +144,54 @@ html[data-theme] .fstatus.off{--button-glow:#ef7383}
 @media(max-width:850px){html[data-theme] .dashboard-header-brand .brandname{display:none}html[data-theme] .dashboard-header-brand .brandicon{width:34px!important;height:34px!important}}
 
 html[data-theme] .dashboard-header-brand .brandicon img{width:100%;height:100%;object-fit:contain;border-radius:inherit;filter:grayscale(1)}
+
+/* Semantic accents on the existing light and dark surfaces. */
+html[data-theme=dark]{--green-ink:#74e5ae;--red-ink:#ff94a1;--blue-ink:#80baff;--amber-ink:#ffd081}
+html[data-theme=light]{--green-ink:#087441;--red-ink:#b51f3c;--blue-ink:#175db3;--amber-ink:#916000}
+html[data-theme] .workspace-settings-actions[hidden]{display:none!important}
+html[data-theme] body button{--action-color:#568ce8}
+html[data-theme] body button.button,html[data-theme] body button.button.secondary,
+html[data-theme] body button.button:not(.secondary),html[data-theme] body .dashboard-theme-toggle{
+ background:color-mix(in srgb,var(--action-color) 16%,var(--mono-panel))!important;
+ border:1px solid color-mix(in srgb,var(--action-color) 48%,var(--mono-border))!important;
+ color:var(--mono-text)!important;
+}
+html[data-theme] body button.button:not(.secondary){background:#2563eb!important;color:#fff!important;border-color:#3974ed!important}
+html[data-theme] body .dashboard-theme-toggle{--action-color:#a78bfa}
+html[data-theme] body button:hover:not(:disabled),html[data-theme] body button:focus-visible{
+ box-shadow:0 0 14px color-mix(in srgb,var(--action-color) 36%,transparent)!important
+}
+html[data-theme] body button.fstatus,html[data-theme] body button.fstatus:not(.off){--action-color:#22a66c;background:color-mix(in srgb,#22a66c 19%,var(--mono-panel))!important;color:var(--green-ink)!important;border:1px solid #22a66c80!important}
+html[data-theme] body button.fstatus.off{--action-color:#e34d63;background:color-mix(in srgb,#e34d63 19%,var(--mono-panel))!important;color:var(--red-ink)!important;border:1px solid #e34d6380!important;border-style:solid!important}
+html[data-theme] body button.fdel,html[data-theme] body button.account-delete{
+ --action-color:#e34d63;background:color-mix(in srgb,#e34d63 18%,var(--mono-panel))!important;color:var(--red-ink)!important;border:1px solid #e34d6380!important
+}
+html[data-theme] body .member-table button[data-del].confirm-delete{background:#c52d47!important;color:white!important;border-color:#c52d47!important}
+html[data-theme] #f-overview .fstat:nth-child(1){--stat-ink:var(--blue-ink)}
+html[data-theme] #f-overview .fstat:nth-child(2){--stat-ink:var(--amber-ink)}
+html[data-theme] #f-overview .fstat:nth-child(3){--stat-ink:var(--green-ink)}
+html[data-theme] #f-overview .fstat:nth-child(4){--stat-ink:var(--red-ink)}
+html[data-theme] #f-overview .fstat b{color:var(--stat-ink)!important}
+html[data-theme] #f-overview .admin-stat-icon{color:var(--stat-ink)!important;background:color-mix(in srgb,var(--stat-color) 18%,var(--mono-panel))!important}
+html[data-theme] #f-overview .admin-stat-line i{background:var(--stat-ink)!important}
+html[data-theme] #f-overview .admin-ring{
+ background:conic-gradient(#24ad76 0%,#24ad76 var(--present-pct),#e45a70 var(--present-pct),#e45a70 100%)!important
+}
+html[data-theme] #f-overview .admin-ring[data-has-data=false]{background:var(--mono-soft)!important}
+html[data-theme] #f-overview .admin-legend span:first-child i{background:#24ad76!important}
+html[data-theme] #f-overview .admin-legend span:last-child i{background:#e45a70!important}
+html[data-theme] #f-overview .admin-table .fgreen{color:var(--green-ink)!important}
+html[data-theme] #f-overview .admin-table .fred{color:var(--red-ink)!important}
+
+html[data-theme] body button{--action-color:#2563eb}
+html[data-theme] body button#fscanbtn,html[data-theme] body button#workspace-settings-save,html[data-theme] body button#fconfirm{--action-color:#087d66}
+html[data-theme] body button#fadd,html[data-theme] body button.account-add-toggle{--action-color:#7446c7}
+html[data-theme] body button#fimgbtn,html[data-theme] body button#fbrowse{--action-color:#177b91}
+html[data-theme] body button.button:not(.secondary){background:var(--action-color)!important;border-color:var(--action-color)!important}
+html[data-theme] body button:not(.button):not(.fstatus):not(.fdel):not(.account-delete):not(.dashboard-theme-toggle){
+ background:color-mix(in srgb,var(--action-color) 10%,var(--mono-panel))!important;
+ border-color:color-mix(in srgb,var(--action-color) 40%,var(--mono-border))!important;color:var(--mono-text)!important
+}
+html[data-theme] body button.calendar-day.selected{background:color-mix(in srgb,#2563eb 20%,var(--mono-panel))!important;border-color:#568ce8!important}
+html[data-theme] body button.fdel,html[data-theme] body button.account-delete,html[data-theme] body button.fstatus.off{--action-color:#e34d63}
+html[data-theme] body button.fstatus:not(.off){--action-color:#22a66c}

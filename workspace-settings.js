@@ -42,7 +42,7 @@ window.installWorkspaceSettings=()=>{
  load();
  client.channel('checkname-workspace-settings').on('postgres_changes',{event:'UPDATE',schema:'public',table:'app_settings'},load).subscribe();
  setInterval(load,60000);window.addEventListener('focus',load);
- if(!['admin','dev'].includes(role))return;
+ const canEdit=['admin','dev'].includes(role);
  const page=document.createElement('section');page.className='fview settings-page';page.id='f-settings';
  page.innerHTML=`<div class="heading"><div><h1>Setting</h1><div class="subtitle">ตั้งค่ารูปลักษณ์ของ Workspace</div></div></div>
  <div class="glass workspace-settings-box"><div class="cardtitle">Banner and icon</div>
@@ -69,6 +69,8 @@ window.installWorkspaceSettings=()=>{
   window.goCheckName('settings');
  }
  nav.onclick=open;nav.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};
+ if(!canEdit){page.querySelectorAll('input,button').forEach(el=>el.disabled=true);page.querySelector('.workspace-settings-actions').hidden=true;page.querySelector('.workspace-settings-box').insertAdjacentHTML('afterbegin','<div class="workspace-settings-note">ดูการตั้งค่าได้อย่างเดียว</div>')}
+ if(!canEdit){q('#workspace-icon-size').value=settings.brand_icon_size||34;q('#workspace-name-size').value=settings.brand_name_size||18;q('#workspace-brand-input').value=settings.brand_name||'CheckName';preview();return}
  q('#workspace-icon-upload').onclick=()=>q('#workspace-icon-file').click();
  q('#workspace-icon-reset').onclick=()=>{iconData='';preview()};
  q('#workspace-icon-file').onchange=async e=>{
