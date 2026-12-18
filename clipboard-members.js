@@ -1,6 +1,6 @@
 window.installClipboardMembers=()=>{
 const q=s=>document.querySelector(s),client=window.checknameAuth.client;
-const css=document.createElement('style');css.textContent=`.paste-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.member-toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.member-table .fdel,#delete-all-members{min-height:38px;padding:8px 14px;border-radius:9px;cursor:pointer}.member-table .fdel:hover,#delete-all-members:hover{background:#e24b5d}.member-table td:last-child{min-width:85px}.clipboard-hint{font-size:11px;color:#a0aabd}`;document.head.append(css);
+const css=document.createElement('style');css.textContent=`.paste-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.member-toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.member-table .fdel,#delete-all-members{min-height:38px;padding:8px 14px;border-radius:9px;cursor:pointer}.member-table .fdel{width:150px;white-space:nowrap}.member-table .fdel:hover,#delete-all-members:hover{background:#e24b5d}.member-table td:last-child{min-width:155px}.clipboard-hint{font-size:11px;color:#a0aabd}`;document.head.append(css);
 const scan=q('#fscanbtn'),member=q('#fimg');if(!scan||!member)return;
 const scanButton=document.createElement('button');scanButton.className='button secondary';scanButton.textContent='Paste image';q('#fbrowse').after(scanButton);
 const hint=document.createElement('p');hint.className='clipboard-hint';hint.textContent='วางภาพที่คัดลอกด้วย Ctrl+V หรือ Cmd+V';q('#fdrop').append(hint);
