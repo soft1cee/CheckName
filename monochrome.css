@@ -108,3 +108,12 @@ html[data-theme] .member-table [data-del].confirm-delete{background:var(--mono-a
 .brand-preview-icon img{width:100%;height:100%;object-fit:contain;filter:grayscale(1)}
 .brand-preview-name{font-size:var(--preview-name-size,18px);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:850px){html[data-theme] .sidebar .brandicon{width:min(var(--brand-icon-size,34px),44px)!important;height:min(var(--brand-icon-size,34px),44px)!important}}
+
+/* Sidebar layout */
+html[data-theme] .sidebar{display:flex!important;flex-direction:column!important}
+html[data-theme] .sidebar > .brand{flex:0 0 auto;margin-bottom:4px}
+html[data-theme] .dashboard-nav-main{flex:0 0 auto;min-width:0}
+html[data-theme] .dashboard-nav-main .dashboard-nav-group{margin:0 0 8px}
+html[data-theme] .dashboard-nav-bottom{position:static;flex:0 0 auto;margin-top:auto;padding:12px 0 0}
+html[data-theme] .dashboard-nav-bottom .dashboard-nav-group{margin:0}
+html[data-theme] .dashboard-nav-bottom .nav{width:100%}

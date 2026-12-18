@@ -17,17 +17,20 @@ window.installDashboardChrome=()=>{
  update();top.classList.add('dashboard-header');top.setAttribute('role','banner');
  const actions=document.createElement('div');actions.className='dashboard-header-actions';const account=top.querySelector('.top-account');actions.append(toggle);if(account)actions.append(account);top.append(actions);
  const routes=new Map([...side.querySelectorAll('.nav[data-route-id]')].map(n=>[n.dataset.routeId,n]));
- const settings=side.querySelector('.workspace-settings-nav');
  side.querySelectorAll('.navlabel').forEach(n=>n.remove());
- function group(label,ids,bottom=false){
+ const mainNav=document.createElement('div');mainNav.className='dashboard-nav-main';
+ const bottomNav=document.createElement('div');bottomNav.className='dashboard-nav-bottom';
+ function group(parent,label,ids){
   const nodes=ids.map(id=>routes.get(id)).filter(Boolean);if(!nodes.length)return;
-  const section=document.createElement('div');section.className='dashboard-nav-group'+(bottom?' dashboard-nav-bottom':'');
+  const section=document.createElement('div');section.className='dashboard-nav-group';
   const title=document.createElement('div');title.className='navlabel';title.textContent=label;section.append(title);
-  nodes.forEach(n=>{n.setAttribute('role','button');n.tabIndex=0;if(!n.onkeydown)n.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();n.click()}};
-   if(n.dataset.routeId==='settings'&&settings){section.append(settings)}else section.append(n)});
-  side.append(section);
+  nodes.forEach(n=>{n.setAttribute('role','button');n.tabIndex=0;if(!n.onkeydown)n.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();n.click()}};section.append(n)});
+  parent.append(section);
  }
- group('WORKSPACE',['overview','scan','members','history']);group('MANAGEMENT',['accounts']);group('PREFERENCES',['settings'],true);
+ group(mainNav,'WORKSPACE',['overview','scan','members','history']);group(mainNav,'MANAGEMENT',['accounts']);
+ group(bottomNav,'PREFERENCES',['settings']);
+ side.querySelectorAll('.workspace-settings-nav').forEach(n=>n.remove());
+ side.append(mainNav);if(bottomNav.childElementCount)side.append(bottomNav);
 
 };
 })();
