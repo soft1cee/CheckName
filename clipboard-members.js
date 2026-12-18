@@ -1,0 +1,14 @@
+window.installClipboardMembers=()=>{
+const q=s=>document.querySelector(s),client=window.checknameAuth.client;
+const css=document.createElement('style');css.textContent=`.paste-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.member-toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.member-table .fdel,#delete-all-members{min-height:38px;padding:8px 14px;border-radius:9px;cursor:pointer}.member-table .fdel:hover,#delete-all-members:hover{background:#e24b5d}.member-table td:last-child{min-width:85px}.clipboard-hint{font-size:11px;color:#a0aabd}`;document.head.append(css);
+const scan=q('#fscanbtn'),member=q('#fimg');if(!scan||!member)return;
+const scanButton=document.createElement('button');scanButton.className='button secondary';scanButton.textContent='Paste image';q('#fbrowse').after(scanButton);
+const hint=document.createElement('p');hint.className='clipboard-hint';hint.textContent='วางภาพที่คัดลอกด้วย Ctrl+V หรือ Cmd+V';q('#fdrop').append(hint);
+const memberButton=document.createElement('button');memberButton.className='button small secondary';memberButton.textContent='Paste image';q('#fimgbtn').after(memberButton);
+const del=document.createElement('button');del.id='delete-all-members';del.className='fdel';del.textContent='ลบสมาชิกทั้งหมด';q('#fimgbtn').parentElement.append(del);
+function deliver(blob,target){if(!blob?.type.startsWith('image/'))return;const ext=blob.type==='image/jpeg'?'jpg':'png',file=blob instanceof File?blob:new File([blob],`clipboard.${ext}`,{type:blob.type});const dt=new DataTransfer();dt.items.add(file);target.files=dt.files;target.dispatchEvent(new Event('change',{bubbles:true}))}
+async function read(target){try{if(!navigator.clipboard?.read)throw Error('ใช้ Ctrl+V หรือ Cmd+V เพื่อวางภาพ');const items=await navigator.clipboard.read();for(const item of items){const type=item.types.find(t=>t.startsWith('image/'));if(type){deliver(await item.getType(type),target);return}}window.checknameAlert('ไม่พบภาพใน Clipboard')}catch(e){window.checknameAlert('ไม่สามารถอ่าน Clipboard ได้ ใช้ Ctrl+V หรือ Cmd+V เพื่อวางภาพ')}}
+scanButton.onclick=()=>read(q('#finput'));memberButton.onclick=()=>read(member);
+document.addEventListener('paste',e=>{if(q('.ui-dialog,.fmodal.on,.manage-overlay.on,.auth-overlay.on'))return;const item=[...(e.clipboardData?.items||[])].find(x=>x.type.startsWith('image/'));if(!item)return;const view=q('.fview.on')?.id;if(view==='f-scan'||view==='f-members'){e.preventDefault();deliver(item.getAsFile(),view==='f-scan'?q('#finput'):member)}});
+del.onclick=async()=>{if(!await window.checknameConfirmDelete('ลบสมาชิกทั้งหมด','ยืนยันการลบรายชื่อสมาชิกทั้งหมดในระบบ ประวัติการสแกนจะยังคงอยู่'))return;del.disabled=true;try{const {error}=await client.from('members').delete().not('id','is',null);if(error)throw error;await window.reloadCheckName?.()}catch(e){window.checknameAlert('ลบไม่สำเร็จ: '+e.message)}finally{del.disabled=false}};
+};
