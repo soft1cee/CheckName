@@ -26,15 +26,17 @@ window.installWorkspaceSettings=()=>{
  const bannerText=document.createElement('span');banner.append(mark,bannerText);q('.main .top').after(banner);
  const brand=q('.sidebar .brandicon'),original=brand.innerHTML;
  const brandName=q('.sidebar .brandname');
- let settings={brand_name:'CheckName',banner_text:'',icon_data:''};
+ let settings={brand_name:'CheckName',brand_icon_size:34,brand_name_size:18,banner_text:'',icon_data:''};
  function apply(){
   if(brandName){brandName.textContent=settings.brand_name||'CheckName';brandName.title=brandName.textContent}
+  document.documentElement.style.setProperty('--brand-icon-size',(settings.brand_icon_size||34)+'px');
+  document.documentElement.style.setProperty('--brand-name-size',(settings.brand_name_size||18)+'px');
   bannerText.textContent=settings.banner_text||'';banner.hidden=!settings.banner_text;
   if(settings.icon_data){const img=document.createElement('img');img.src=settings.icon_data;img.alt='Workspace icon';brand.replaceChildren(img)}
   else brand.innerHTML=original;
  }
  async function load(){
-  const {data,error}=await client.from('app_settings').select('brand_name,banner_text,icon_data,updated_at').eq('id',true).single();
+  const {data,error}=await client.from('app_settings').select('brand_name,brand_icon_size,brand_name_size,banner_text,icon_data,updated_at').eq('id',true).single();
   if(!error&&data){settings=data;apply()}
  }
  load();
@@ -45,6 +47,7 @@ window.installWorkspaceSettings=()=>{
  page.innerHTML=`<div class="heading"><div><h1>Setting</h1><div class="subtitle">ตั้งค่ารูปลักษณ์ของ Workspace</div></div></div>
  <div class="glass workspace-settings-box"><div class="cardtitle">Banner and icon</div>
  <label for="workspace-brand-input">ชื่อแบรนด์มุมซ้ายบน</label><input type="text" id="workspace-brand-input" maxlength="40" placeholder="CheckName">
+ <div class="brand-size-controls"><label for="workspace-icon-size">ขนาดไอคอนแบรนด์ <output id="workspace-icon-size-value"></output></label><input type="range" id="workspace-icon-size" min="24" max="56" step="1"><label for="workspace-name-size">ขนาดชื่อแบรนด์ <output id="workspace-name-size-value"></output></label><input type="range" id="workspace-name-size" min="12" max="28" step="1"><div class="workspace-brand-preview"><span class="brand-preview-icon"></span><span class="brand-preview-name"></span></div></div>
  <label for="workspace-banner-input">Banner text</label><input type="text" id="workspace-banner-input" maxlength="160" placeholder="ข้อความประกาศบน Dashboard">
  <div class="workspace-settings-note">เว้นว่างเพื่อซ่อน Banner</div>
  <label>Workspace icon</label><div class="workspace-icon-preview" id="workspace-icon-preview"></div>
@@ -57,10 +60,12 @@ window.installWorkspaceSettings=()=>{
  nav.innerHTML='<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/><path d="m10 3-1 3-2 1-3-1-2 4 3 2v2l-2 2 2 4 3-1 2 1 1 3h4l1-3 2-1 3 1 2-4-3-2v-2l2-2-2-4-3 1-2-1-1-3z"/></svg></span><span>Setting</span>';
  wrap.append(nav);side.append(wrap);
  let iconData='';
- const preview=()=>{const el=q('#workspace-icon-preview');el.replaceChildren();if(iconData){const img=document.createElement('img');img.src=iconData;img.alt='Icon preview';el.append(img)}else el.textContent='✓'};
+ const preview=()=>{const el=q('#workspace-icon-preview');el.replaceChildren();if(iconData){const img=document.createElement('img');img.src=iconData;img.alt='Icon preview';el.append(img)}else el.textContent='✓';sizePreview()};
  const message=t=>q('#workspace-settings-message').textContent=t;
+ function sizePreview(){const iconSize=+q('#workspace-icon-size').value,nameSize=+q('#workspace-name-size').value;q('#workspace-icon-size-value').textContent=iconSize+' px';q('#workspace-name-size-value').textContent=nameSize+' px';const p=q('.workspace-brand-preview'),i=p.querySelector('.brand-preview-icon'),n=p.querySelector('.brand-preview-name');p.style.setProperty('--preview-icon-size',iconSize+'px');p.style.setProperty('--preview-name-size',nameSize+'px');n.textContent=q('#workspace-brand-input').value||'CheckName';i.replaceChildren();if(iconData){const img=document.createElement('img');img.src=iconData;img.alt='';i.append(img)}else i.textContent='✓'}
+ q('#workspace-icon-size').oninput=sizePreview;q('#workspace-name-size').oninput=sizePreview;q('#workspace-brand-input').oninput=sizePreview;
  function open(){
-  q('#workspace-brand-input').value=settings.brand_name||'CheckName';q('#workspace-banner-input').value=settings.banner_text||'';iconData=settings.icon_data||'';preview();message('');
+  q('#workspace-brand-input').value=settings.brand_name||'CheckName';q('#workspace-icon-size').value=settings.brand_icon_size||34;q('#workspace-name-size').value=settings.brand_name_size||18;sizePreview();q('#workspace-banner-input').value=settings.banner_text||'';iconData=settings.icon_data||'';preview();message('');
   window.goCheckName('settings');
  }
  nav.onclick=open;nav.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};
@@ -80,11 +85,11 @@ window.installWorkspaceSettings=()=>{
   const button=q('#workspace-settings-save');button.disabled=true;message('กำลังบันทึก…');
   try{
    const brandNameValue=q('#workspace-brand-input').value.trim();if(!brandNameValue){message('กรุณากรอกชื่อแบรนด์');return}
-   const patch={brand_name:brandNameValue,banner_text:q('#workspace-banner-input').value.trim(),icon_data:iconData,updated_at:new Date().toISOString()};
-   const {data,error}=await client.from('app_settings').update(patch).eq('id',true).select('brand_name,banner_text,icon_data,updated_at').single();
+   const patch={brand_name:brandNameValue,brand_icon_size:+q('#workspace-icon-size').value,brand_name_size:+q('#workspace-name-size').value,banner_text:q('#workspace-banner-input').value.trim(),icon_data:iconData,updated_at:new Date().toISOString()};
+   const {data,error}=await client.from('app_settings').update(patch).eq('id',true).select('brand_name,brand_icon_size,brand_name_size,banner_text,icon_data,updated_at').single();
    if(error)throw error;settings=data;apply();message('บันทึกเรียบร้อย');
   }catch(e){message('บันทึกไม่สำเร็จ: '+e.message)}finally{button.disabled=false}
  };
- preview();
+ q('#workspace-icon-size').value=settings.brand_icon_size||34;q('#workspace-name-size').value=settings.brand_name_size||18;q('#workspace-brand-input').value=settings.brand_name||'CheckName';preview();
 };
 })();

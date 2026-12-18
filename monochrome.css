@@ -91,3 +91,20 @@ html[data-theme] .dashboard-nav-group:not(.dashboard-nav-bottom){margin-top:8px}
 html[data-theme] .dashboard-nav-bottom{margin-top:auto;padding-top:18px}
 html[data-theme] .dashboard-header{position:sticky;top:0;z-index:30;background:var(--mono-bg);border-bottom:1px solid var(--mono-border)!important}
 html[data-theme] .dashboard-footer{display:none!important}
+html[data-theme] .sidebar{padding-top:20px!important}
+html[data-theme] .sidebar .brand{margin-bottom:4px;padding-bottom:12px;gap:10px}
+html[data-theme] .dashboard-nav-group:not(.dashboard-nav-bottom){margin-top:3px}
+html[data-theme] .dashboard-nav-group .navlabel{padding-bottom:6px}
+html[data-theme] .dashboard-nav-bottom{margin-top:auto;padding:18px 0 0}
+html[data-theme] .sidebar .brandicon{width:var(--brand-icon-size,34px)!important;height:var(--brand-icon-size,34px)!important;flex:none}
+html[data-theme] .sidebar .brandname{font-size:var(--brand-name-size,18px)}
+html[data-theme] .member-table td:last-child,html[data-theme] .member-table th:last-child{width:132px;min-width:132px;vertical-align:middle}
+html[data-theme] .member-table [data-del]{display:inline-grid;place-items:center;width:112px!important;min-width:112px!important;max-width:112px!important;height:36px;padding:0 8px;white-space:nowrap;box-sizing:border-box;border:1px solid var(--mono-border)}
+html[data-theme] .member-table [data-del].confirm-delete{background:var(--mono-accent)!important;color:var(--mono-on)!important;border-color:var(--mono-accent)!important}
+.brand-size-controls input[type=range]{display:block;width:100%;accent-color:var(--mono-accent);cursor:pointer}
+.brand-size-controls output{float:right;color:var(--mono-text);font-size:12px;font-variant-numeric:tabular-nums}
+.workspace-brand-preview{display:flex;align-items:center;gap:10px;margin:14px 0;padding:12px;border:1px solid var(--mono-border);border-radius:10px;overflow:hidden}
+.brand-preview-icon{display:grid;place-items:center;flex:none;width:var(--preview-icon-size,34px);height:var(--preview-icon-size,34px);border-radius:10px;background:var(--mono-accent);color:var(--mono-on);overflow:hidden}
+.brand-preview-icon img{width:100%;height:100%;object-fit:contain;filter:grayscale(1)}
+.brand-preview-name{font-size:var(--preview-name-size,18px);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:850px){html[data-theme] .sidebar .brandicon{width:min(var(--brand-icon-size,34px),44px)!important;height:min(var(--brand-icon-size,34px),44px)!important}}
