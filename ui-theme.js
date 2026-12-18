@@ -36,9 +36,10 @@ window.checknamePrompt=(message,value='',multiline=false)=>dialog('ตรวจ�
 window.checknameConfirm=(title,message)=>dialog(title,message,undefined,false,true);
 window.checknameConfirmDelete=(title,message)=>dialog(title,message,undefined,false,true,true);
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=b.getBoundingClientRect(),size=Math.max(r.width,r.height)*2,ink=document.createElement('span');ink.className='ui-ripple';Object.assign(ink.style,{width:size+'px',height:size+'px',left:(e.clientX-r.left)+'px',top:(e.clientY-r.top)+'px'});b.append(ink);ink.addEventListener('animationend',()=>ink.remove(),{once:true});setTimeout(()=>ink.remove(),700)});
-let pageAnimations=[];
-window.animateCheckNameView=()=>{pageAnimations.forEach(a=>a.cancel());pageAnimations=[];if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const page=document.querySelector('.fview.on');if(!page||!Element.prototype.animate)return;
-const targets=[];for(const child of page.children){if(child.matches('.fstats,.admin-grid'))targets.push(...child.children);else if(getComputedStyle(child).display!=='none')targets.push(child)}
-pageAnimations=targets.slice(0,10).map((el,i)=>el.animate([{opacity:0,transform:'translateY(18px)',filter:'blur(3px)'},{opacity:1,transform:'translateY(0)',filter:'blur(0)'}],{duration:440,delay:Math.min(i*55,275),easing:'cubic-bezier(.2,.75,.25,1)',fill:'backwards'}));
+let pageAnimations=[],transitionId=0;
+window.transitionCheckNameView=async commit=>{const id=++transitionId;pageAnimations.forEach(a=>a.cancel());pageAnimations=[];const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduced||!Element.prototype.animate){commit();return}
+const old=document.querySelector('.fview.on');if(old){const exit=old.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-10px)'}],{duration:160,easing:'ease-in',fill:'forwards'});pageAnimations=[exit];try{await exit.finished}catch{return}if(id!==transitionId)return;exit.cancel()}
+commit();const page=document.querySelector('.fview.on');if(!page)return;const targets=[];for(const child of page.children){if(child.matches('.fstats,.admin-grid'))targets.push(...child.children);else if(getComputedStyle(child).display!=='none')targets.push(child)}
+pageAnimations=targets.slice(0,12).map((el,i)=>el.animate([{opacity:0,transform:'translateY(36px)',filter:'blur(5px)'},{opacity:1,transform:'translateY(0)',filter:'blur(0)'}],{duration:600,delay:Math.min(i*85,425),easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}));
 };
 })();
