@@ -1,6 +1,6 @@
 (()=>{
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const cards='.fview .fstat,.fview .glass.card,.fview .fscan,.fview .fcard,.fview .admin-panel';
+const cards='.fview .fstat,.fview .glass.card,.fview .fscan,.fview .fcard,.fview .admin-panel,.fview .workspace-settings-box';
 const style=document.createElement('style');
 style.textContent=`
 .cn-lit{isolation:isolate}
@@ -69,8 +69,9 @@ function startSweep(layer,i){
  if(layer._cnSweepNavigation===navigation)return;
  layer._cnSweepNavigation=navigation;
  layer.classList.remove('cn-sweep');void layer.offsetWidth;
- layer.style.setProperty('--cn-delay',Math.min(i*75,375)+'ms');layer.classList.add('cn-sweep');
- setTimeout(()=>{if(layer._cnSweepNavigation===navigation)layer.classList.remove('cn-sweep')},1550);
+ const delay=layer.parentElement.style.getPropertyValue('--cn-enter-delay')||Math.min(i*140,980)+'ms';
+ layer.style.setProperty('--cn-delay',delay);layer.classList.add('cn-sweep');
+ setTimeout(()=>{if(layer._cnSweepNavigation===navigation)layer.classList.remove('cn-sweep')},2400);
 }
 function cardSweep(){
  if(reduced.matches)return;
@@ -99,9 +100,9 @@ window.transitionCheckNameView=async commit=>{
  }
  animations=targets.filter(el=>getComputedStyle(el).display!=='none').slice(0,16).map((el,i)=>el.animate(
   [{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'translateY(0)'}],
-  {duration:580,delay:Math.min(i*75,375),easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}
+  {duration:650,delay:(el.style.setProperty('--cn-enter-delay',Math.min(i*140,1400)+'ms'),Math.min(i*140,1400)),easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}
  ));
- sweepUntil=performance.now()+1500;requestAnimationFrame(cardSweep);
+ sweepUntil=performance.now()+2600;requestAnimationFrame(cardSweep);
 };
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',decorate,{once:true});else decorate();
 })();
