@@ -25,14 +25,16 @@ window.installWorkspaceSettings=()=>{
  const mark=document.createElement('span');mark.className='workspace-banner-mark';mark.textContent='◈';mark.setAttribute('aria-hidden','true');
  const bannerText=document.createElement('span');banner.append(mark,bannerText);q('.main .top').after(banner);
  const brand=q('.sidebar .brandicon'),original=brand.innerHTML;
- let settings={banner_text:'',icon_data:''};
+ const brandName=q('.sidebar .brandname');
+ let settings={brand_name:'CheckName',banner_text:'',icon_data:''};
  function apply(){
+  if(brandName){brandName.textContent=settings.brand_name||'CheckName';brandName.title=brandName.textContent}
   bannerText.textContent=settings.banner_text||'';banner.hidden=!settings.banner_text;
   if(settings.icon_data){const img=document.createElement('img');img.src=settings.icon_data;img.alt='Workspace icon';brand.replaceChildren(img)}
   else brand.innerHTML=original;
  }
  async function load(){
-  const {data,error}=await client.from('app_settings').select('banner_text,icon_data,updated_at').eq('id',true).single();
+  const {data,error}=await client.from('app_settings').select('brand_name,banner_text,icon_data,updated_at').eq('id',true).single();
   if(!error&&data){settings=data;apply()}
  }
  load();
@@ -42,6 +44,7 @@ window.installWorkspaceSettings=()=>{
  const page=document.createElement('section');page.className='fview settings-page';page.id='f-settings';
  page.innerHTML=`<div class="heading"><div><h1>Setting</h1><div class="subtitle">ตั้งค่ารูปลักษณ์ของ Workspace</div></div></div>
  <div class="glass workspace-settings-box"><div class="cardtitle">Banner and icon</div>
+ <label for="workspace-brand-input">ชื่อแบรนด์มุมซ้ายบน</label><input type="text" id="workspace-brand-input" maxlength="40" placeholder="CheckName">
  <label for="workspace-banner-input">Banner text</label><input type="text" id="workspace-banner-input" maxlength="160" placeholder="ข้อความประกาศบน Dashboard">
  <div class="workspace-settings-note">เว้นว่างเพื่อซ่อน Banner</div>
  <label>Workspace icon</label><div class="workspace-icon-preview" id="workspace-icon-preview"></div>
@@ -57,7 +60,7 @@ window.installWorkspaceSettings=()=>{
  const preview=()=>{const el=q('#workspace-icon-preview');el.replaceChildren();if(iconData){const img=document.createElement('img');img.src=iconData;img.alt='Icon preview';el.append(img)}else el.textContent='✓'};
  const message=t=>q('#workspace-settings-message').textContent=t;
  function open(){
-  q('#workspace-banner-input').value=settings.banner_text||'';iconData=settings.icon_data||'';preview();message('');
+  q('#workspace-brand-input').value=settings.brand_name||'CheckName';q('#workspace-banner-input').value=settings.banner_text||'';iconData=settings.icon_data||'';preview();message('');
   window.goCheckName('settings');
  }
  nav.onclick=open;nav.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};
@@ -76,8 +79,9 @@ window.installWorkspaceSettings=()=>{
  q('#workspace-settings-save').onclick=async()=>{
   const button=q('#workspace-settings-save');button.disabled=true;message('กำลังบันทึก…');
   try{
-   const patch={banner_text:q('#workspace-banner-input').value.trim(),icon_data:iconData,updated_at:new Date().toISOString()};
-   const {data,error}=await client.from('app_settings').update(patch).eq('id',true).select('banner_text,icon_data,updated_at').single();
+   const brandNameValue=q('#workspace-brand-input').value.trim();if(!brandNameValue){message('กรุณากรอกชื่อแบรนด์');return}
+   const patch={brand_name:brandNameValue,banner_text:q('#workspace-banner-input').value.trim(),icon_data:iconData,updated_at:new Date().toISOString()};
+   const {data,error}=await client.from('app_settings').update(patch).eq('id',true).select('brand_name,banner_text,icon_data,updated_at').single();
    if(error)throw error;settings=data;apply();message('บันทึกเรียบร้อย');
   }catch(e){message('บันทึกไม่สำเร็จ: '+e.message)}finally{button.disabled=false}
  };

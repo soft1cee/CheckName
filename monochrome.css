@@ -83,3 +83,11 @@ html[data-theme] .account-permission-row input:checked{background:var(--mono-acc
 html[data-theme] .account-permission-row input:before{background:var(--mono-on)!important}
 html[data-theme] .sidebar .brand,html[data-theme] .main .top,html[data-theme] .account-entry,html[data-theme] .account-permission-row{border-color:var(--mono-border)!important}
 html[data-theme] .brandicon img{filter:grayscale(1)}
+
+/* Keep navigation at the top and workspace settings at the bottom. */
+html[data-theme] .sidebar .brand{margin-bottom:10px;padding-bottom:18px}
+html[data-theme] .sidebar .brandname{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-theme] .dashboard-nav-group:not(.dashboard-nav-bottom){margin-top:8px}
+html[data-theme] .dashboard-nav-bottom{margin-top:auto;padding-top:18px}
+html[data-theme] .dashboard-header{position:sticky;top:0;z-index:30;background:var(--mono-bg);border-bottom:1px solid var(--mono-border)!important}
+html[data-theme] .dashboard-footer{display:none!important}

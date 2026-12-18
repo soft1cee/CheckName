@@ -6,7 +6,7 @@ const icons={
 const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[k]+'</svg>';
 window.installDashboardChrome=()=>{
  const q=s=>document.querySelector(s),side=q('.sidebar'),main=q('.main'),top=q('.main .top');
- if(!side||!main||!top||q('.dashboard-footer'))return;
+ if(!side||!main||!top||top.classList.contains('dashboard-header'))return;
  const toggle=document.createElement('button');toggle.type='button';toggle.className='dashboard-theme-toggle';
  function update(){
   const light=document.documentElement.dataset.theme==='light';
@@ -28,10 +28,6 @@ window.installDashboardChrome=()=>{
   side.append(section);
  }
  group('WORKSPACE',['overview','scan','members','history']);group('MANAGEMENT',['accounts']);group('PREFERENCES',['settings'],true);
- const footer=document.createElement('footer');footer.className='dashboard-footer';
- footer.innerHTML='<div class="dashboard-footer-brand"><span class="footer-mark">✓</span><span>CheckName <small>Attendance workspace</small></span></div><div class="dashboard-footer-actions"><button type="button" data-footer-route="overview">Overview</button><button type="button" data-footer-route="history">History</button><button type="button" class="footer-top">Back to top ↑</button></div>';
- footer.querySelectorAll('[data-footer-route]').forEach(b=>b.onclick=()=>window.goCheckName(b.dataset.footerRoute));
- footer.querySelector('.footer-top').onclick=()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
- main.append(footer);
+
 };
 })();
