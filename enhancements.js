@@ -50,32 +50,12 @@
     else if (index === 4) window.toast?.('สมาชิกและประวัติสแกนเก็บไว้ในเบราว์เซอร์นี้');
   }));
 
-  // Replace inline scan summary with a centered result dialog and persist each scan.
-  const originalRecognize = window.Tesseract;
-  const scanButton = $('#scan');
-  if (scanButton) {
-    const previous = scanButton.getAttribute('onclick');
-    scanButton.removeAttribute('onclick');
-    scanButton.addEventListener('click', async () => {
-      const result = $('#scanresult');
-      const observer = new MutationObserver(() => {
-        const html = result.innerHTML;
-        const found = html.match(/Matched<\/span><b[^>]*>(\d+) \/ (\d+)/);
-        if (!found) return;
-        observer.disconnect();
-        // Reconstruct current match lists from the rendered report's missing names.
-        const absent = [...result.querySelectorAll('.resultrow.missing')].flatMap(el=>el.innerText.split(' · ')).filter(Boolean);
-        const missingSet = new Set(absent);
-        const present = (window.members || []).map(m=>m.name).filter(n=>!missingSet.has(n)).slice(0, Number(found[1]));
-        const record = {date:new Date().toLocaleString(),present,absent,unknown:[]};
-        const items = readHistory(); items.unshift(record); writeHistory(items);
-        displayRecord(record);
-      });
-      observer.observe(result,{childList:true,subtree:true});
-      if (typeof window.scanFile === 'function') window.scanFile();
-      else if (previous) new Function(previous)();
-    });
-  }
+  // Called by the OCR flow with its actual fuzzy-match output.
+  window.onAttendanceScanComplete = (present, absent, unknown=[]) => {
+    const record = {date:new Date().toLocaleString(),present,absent,unknown};
+    const items = readHistory(); items.unshift(record); writeHistory(items);
+    displayRecord(record);
+  };
 
   // Image OCR import augments the existing CSV import control.
   const csvButton = [...document.querySelectorAll('button')].find(b=>b.textContent.includes('Import CSV'));
