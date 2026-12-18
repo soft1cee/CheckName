@@ -117,3 +117,30 @@ html[data-theme] .dashboard-nav-main .dashboard-nav-group{margin:0 0 8px}
 html[data-theme] .dashboard-nav-bottom{position:static;flex:0 0 auto;margin-top:auto;padding:12px 0 0}
 html[data-theme] .dashboard-nav-bottom .dashboard-nav-group{margin:0}
 html[data-theme] .dashboard-nav-bottom .nav{width:100%}
+
+/* Workspace starts at the top of the sidebar. */
+html[data-theme] .sidebar{padding-top:12px!important}
+html[data-theme] .dashboard-header-brand{display:flex;align-items:center;gap:9px;flex:0 0 auto;margin:0;padding:0;border:0}
+html[data-theme] .dashboard-header-brand .brandicon{width:var(--brand-icon-size,34px)!important;height:var(--brand-icon-size,34px)!important;flex:none}
+html[data-theme] .dashboard-header-brand .brandname{font-size:var(--brand-name-size,18px);max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-theme] .dashboard-header .crumb{margin-right:auto}
+html[data-theme] .dashboard-nav-main .dashboard-nav-group:first-child .navlabel{padding-top:0}
+html[data-theme] .member-table td:nth-child(3),html[data-theme] .member-table th:nth-child(3){width:112px;min-width:112px}
+html[data-theme] .member-table [data-active]{width:92px!important;min-width:92px!important;max-width:92px!important;height:36px;box-sizing:border-box;white-space:nowrap;display:inline-grid;place-items:center;padding:0 6px}
+html[data-theme] .sidebar .nav{--menu-glow:#62a8ff}
+html[data-theme] .sidebar [data-route-id=scan]{--menu-glow:#46c9b0}
+html[data-theme] .sidebar [data-route-id=members]{--menu-glow:#b294ff}
+html[data-theme] .sidebar [data-route-id=history]{--menu-glow:#f2b96c}
+html[data-theme] .sidebar [data-route-id=accounts]{--menu-glow:#ef88b3}
+html[data-theme] .sidebar [data-route-id=settings]{--menu-glow:#85a9c9}
+html[data-theme] .sidebar .nav:hover,html[data-theme] .sidebar .nav.active{box-shadow:inset 3px 0 var(--menu-glow),0 0 18px color-mix(in srgb,var(--menu-glow) 22%,transparent)!important}
+html[data-theme] .sidebar .nav:hover .ic,html[data-theme] .sidebar .nav.active .ic{color:var(--menu-glow)!important}
+html[data-theme] button{--button-glow:#72aaff}
+html[data-theme] button:hover:not(:disabled),html[data-theme] button:focus-visible{box-shadow:0 0 14px color-mix(in srgb,var(--button-glow) 32%,transparent)!important}
+html[data-theme] button:focus-visible{outline:2px solid var(--button-glow);outline-offset:2px}
+html[data-theme] .fdel,html[data-theme] .account-delete,html[data-theme] .confirm-delete{--button-glow:#ef7383}
+html[data-theme] .fstatus:not(.off){--button-glow:#42c89f}
+html[data-theme] .fstatus.off{--button-glow:#ef7383}
+@media(max-width:850px){html[data-theme] .dashboard-header-brand .brandname{display:none}html[data-theme] .dashboard-header-brand .brandicon{width:34px!important;height:34px!important}}
+
+html[data-theme] .dashboard-header-brand .brandicon img{width:100%;height:100%;object-fit:contain;border-radius:inherit;filter:grayscale(1)}

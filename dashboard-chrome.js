@@ -15,6 +15,7 @@ window.installDashboardChrome=()=>{
  }
  toggle.onclick=()=>{const theme=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme;try{localStorage.setItem('checkname-theme',theme)}catch{}update()};
  update();top.classList.add('dashboard-header');top.setAttribute('role','banner');
+ const brand=side.querySelector(':scope > .brand');if(brand){brand.classList.add('dashboard-header-brand');top.prepend(brand)}
  const actions=document.createElement('div');actions.className='dashboard-header-actions';const account=top.querySelector('.top-account');actions.append(toggle);if(account)actions.append(account);top.append(actions);
  const routes=new Map([...side.querySelectorAll('.nav[data-route-id]')].map(n=>[n.dataset.routeId,n]));
  side.querySelectorAll('.navlabel').forEach(n=>n.remove());

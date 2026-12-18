@@ -24,8 +24,8 @@ window.installWorkspaceSettings=()=>{
  const banner=document.createElement('div');banner.id='workspace-banner';banner.className='workspace-banner';banner.hidden=true;
  const mark=document.createElement('span');mark.className='workspace-banner-mark';mark.textContent='◈';mark.setAttribute('aria-hidden','true');
  const bannerText=document.createElement('span');banner.append(mark,bannerText);q('.main .top').after(banner);
- const brand=q('.sidebar .brandicon'),original=brand.innerHTML;
- const brandName=q('.sidebar .brandname');
+ const brand=q('.app .brandicon'),original=brand.innerHTML;
+ const brandName=q('.app .brandname');
  let settings={brand_name:'CheckName',brand_icon_size:34,brand_name_size:18,banner_text:'',icon_data:''};
  function apply(){
   if(brandName){brandName.textContent=settings.brand_name||'CheckName';brandName.title=brandName.textContent}
