@@ -10,7 +10,7 @@ window.installDashboardChrome=()=>{
  const toggle=document.createElement('button');toggle.type='button';toggle.className='dashboard-theme-toggle';
  function update(){
   const light=document.documentElement.dataset.theme==='light';
-  toggle.innerHTML=icon(light?'moon':'sun')+'<span>'+(light?'Dark':'Light')+'</span>';
+  toggle.innerHTML=icon(light?'moon':'sun')+'<span>Theme: '+(light?'Light':'Dark')+'</span>';
   toggle.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');toggle.setAttribute('aria-pressed',String(light));
  }
  toggle.onclick=()=>{const theme=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme;try{localStorage.setItem('checkname-theme',theme)}catch{}update()};

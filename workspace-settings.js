@@ -24,7 +24,7 @@ window.installWorkspaceSettings=()=>{
  const banner=document.createElement('div');banner.id='workspace-banner';banner.className='workspace-banner';banner.hidden=true;
  const mark=document.createElement('span');mark.className='workspace-banner-mark';mark.textContent='◈';mark.setAttribute('aria-hidden','true');
  const bannerText=document.createElement('span');banner.append(mark,bannerText);q('.main .top').after(banner);
- const brand=q('.app .brandicon'),original=brand.innerHTML;
+ const brand=q('.app .brandicon'),original=brand?.innerHTML||'✓';
  const brandName=q('.app .brandname');
  let settings={brand_name:'CheckName',brand_icon_size:34,brand_name_size:18,banner_text:'',icon_data:''};
  function apply(){
@@ -32,16 +32,20 @@ window.installWorkspaceSettings=()=>{
   document.documentElement.style.setProperty('--brand-icon-size',(settings.brand_icon_size||34)+'px');
   document.documentElement.style.setProperty('--brand-name-size',(settings.brand_name_size||18)+'px');
   bannerText.textContent=settings.banner_text||'';banner.hidden=!settings.banner_text;
-  if(settings.icon_data){const img=document.createElement('img');img.src=settings.icon_data;img.alt='Workspace icon';brand.replaceChildren(img)}
-  else brand.innerHTML=original;
+  if(brand&&settings.icon_data){const img=document.createElement('img');img.src=settings.icon_data;img.alt='Workspace icon';brand.replaceChildren(img)}
+  else if(brand)brand.innerHTML=original;
  }
  async function load(){
   const {data,error}=await client.from('app_settings').select('brand_name,brand_icon_size,brand_name_size,banner_text,icon_data,updated_at').eq('id',true).single();
   if(!error&&data){settings=data;apply()}
  }
- load();
- client.channel('checkname-workspace-settings').on('postgres_changes',{event:'UPDATE',schema:'public',table:'app_settings'},load).subscribe();
- setInterval(load,60000);window.addEventListener('focus',load);
+ const refresh=()=>load().catch(error=>console.warn('Workspace settings refresh failed',error));
+ queueMicrotask(()=>{
+  refresh();
+  try{client.channel('checkname-workspace-settings').on('postgres_changes',{event:'UPDATE',schema:'public',table:'app_settings'},refresh).subscribe()}
+  catch(error){console.warn('Workspace settings realtime unavailable',error)}
+  setInterval(refresh,60000);window.addEventListener('focus',refresh);
+ });
  const canEdit=['admin','dev'].includes(role);
  const page=document.createElement('section');page.className='fview settings-page';page.id='f-settings';
  page.innerHTML=`<div class="heading"><div><h1>Setting</h1><div class="subtitle">ตั้งค่ารูปลักษณ์ของ Workspace</div></div></div>
