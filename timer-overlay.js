@@ -23,7 +23,7 @@
   let scale = Math.max(75, Math.min(175, Number(prefs.scale) || 100));
   let sound = [0,1,2].includes(prefs.sound) ? prefs.sound : 0;
   let mode = 'countdown', running = false, duration = 0, elapsed = 0, started = 0;
-  let audio, scheduled = [], pip = null, dialog, installed = false;
+  let audio, scheduled = [], pip = null, dialog, installed = false, launchButton;
   const mounts = new Set();
   const save = () => storage.save({scale, sound});
   const elapsedNow = () => elapsed + (running ? Date.now() - started : 0);
@@ -204,11 +204,11 @@
     }
   }
   window.installCheckNameTimer = () => {
-    if (installed) return;
+    if (installed) { if (launchButton && !launchButton.isConnected) document.querySelector('.dashboard-header-actions, .main .top')?.prepend(launchButton); return; }
     const host = document.querySelector('.dashboard-header-actions') || document.querySelector('.main .top');
     if (!host) return;
     installed = true;
-    const launch = document.getElementById('checkname-timer-launch') || document.createElement('button');
+    const launch = launchButton = document.getElementById('checkname-timer-launch') || document.createElement('button');
     launch.type = 'button'; launch.className = 'cntimer-launch';
     launch.innerHTML = svg('timer') + '<span>Timer</span>';
     launch.title = 'ตัวจับเวลา';
@@ -224,6 +224,10 @@
     window.openCheckNameTimer = launch.onclick = () => { dialog.querySelector('.cntimer-message').textContent = ''; if(!dialog.open) dialog.showModal(); };
     dialog.querySelector('[data-cnclose]').onclick = () => dialog.close();
     dialog.querySelector('[data-cnpip]').onclick = openPip;
+    new MutationObserver(() => {
+      const header = document.querySelector('.dashboard-header-actions');
+      if (header && launch.parentElement !== header) header.prepend(launch);
+    }).observe(document.body, {childList:true, subtree:true});
     setInterval(tick, 200);
     document.addEventListener('visibilitychange', tick);
   };
