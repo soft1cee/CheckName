@@ -1,0 +1,90 @@
+/* Timer styles are scoped so the workspace theme can remain independent. */
+.cntimer {
+  --timer-scale: 1;
+  --ct-bg: #121313;
+  --ct-tile: #292b2e;
+  --ct-text: #c7c9d0;
+  --ct-muted: #9297a1;
+  --ct-accent: #8ff0cb;
+  color: var(--ct-text);
+  font-family: "DM Sans", "Noto Sans Thai", system-ui, sans-serif;
+  color-scheme: dark;
+}
+.cntimer *, .cntimer-dialog * { box-sizing: border-box; }
+.cntimer [hidden] { display: none !important; }
+.cntimer-shell { background: var(--ct-bg); border-radius: 16px; overflow: hidden; }
+.cntimer-readout {
+  display: grid; place-items: center; min-height: 100px;
+  font-family: "Segoe UI", system-ui, sans-serif; font-weight: 600;
+  font-size: calc(42px * var(--timer-scale)); font-variant-numeric: tabular-nums;
+  letter-spacing: -.045em; line-height: 1.1; white-space: nowrap;
+}
+.cntimer-readout.cntimer-hours { font-size: calc(28px * var(--timer-scale)); }
+.cntimer-main .cntimer-readout { background: var(--ct-bg); border-radius: 16px; }
+.cntimer-controls { padding: 12px; }
+.cntimer-toolbar, .cntimer-duration, .cntimer-settings, .cntimer-dialog-actions {
+  display: flex; align-items: center; gap: 8px;
+}
+.cntimer-toolbar { gap: 7px; }
+.cntimer-icon, .cntimer-textbtn, .cntimer-launch {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--ct-tile, #292b2e); color: var(--ct-text, #c7c9d0);
+  border: 1px solid transparent; border-radius: 9px; cursor: pointer;
+  font: inherit; line-height: 1.2; box-shadow: none;
+}
+.cntimer-icon { width: 37px; height: 34px; padding: 7px; flex: 0 0 auto; }
+.cntimer-icon svg, .cntimer-textbtn svg, .cntimer-launch svg { width: 19px; height: 19px; flex: none; }
+.cntimer-icon:hover, .cntimer-textbtn:hover { background: #3c4044; }
+.cntimer-icon[aria-expanded="true"] { border-color: var(--ct-accent); color: var(--ct-accent); }
+.cntimer button:focus-visible, .cntimer input:focus-visible, .cntimer select:focus-visible,
+.cntimer-launch:focus-visible, .cntimer-dialog button:focus-visible { outline: 2px solid #8ff0cb; outline-offset: 2px; }
+.cntimer-mode-label { font-size: 11px; color: var(--ct-muted); margin: 8px 0 5px; }
+.cntimer-duration { gap: 8px; flex-wrap: wrap; }
+.cntimer-duration label, .cntimer-settings label { font-size: 11px; color: var(--ct-muted); }
+.cntimer input[type="number"], .cntimer select {
+  color: var(--ct-text); background: var(--ct-tile); border: 1px solid #41444a;
+  border-radius: 7px; padding: 5px 6px; font: inherit;
+}
+.cntimer input[type="number"] { display: block; width: 62px; margin-top: 3px; }
+.cntimer-textbtn { padding: 8px 12px; gap: 6px; font-size: 13px; }
+.cntimer-settings { margin-top: 10px; flex-wrap: wrap; }
+.cntimer-range { width: 100%; }
+.cntimer-range input { display: block; width: 100%; accent-color: var(--ct-accent); margin: 5px 0; }
+.cntimer-scale-value { float: right; color: var(--ct-text); }
+.cntimer-sound { display: flex; align-items: center; gap: 7px; }
+.cntimer-pip { min-height: 100vh; }
+.cntimer-pip .cntimer-shell { min-height: 100vh; border-radius: 0; display: flex; flex-direction: column; }
+.cntimer-pip .cntimer-readout {
+  flex: 1 0 auto; min-height: 0;
+  font-size: min(calc(54px * var(--timer-scale)), 22vw, 38vh);
+}
+.cntimer-pip .cntimer-hours { font-size: min(calc(36px * var(--timer-scale)), 15vw, 28vh); }
+.cntimer-pip .cntimer-controls { display: none; padding: 8px 10px 10px; }
+.cntimer-pip .cntimer-shell:hover .cntimer-controls,
+.cntimer-pip .cntimer-shell:has(:focus-visible) .cntimer-controls { display: block; }
+.cntimer-pip .cntimer-shell:hover .cntimer-readout,
+.cntimer-pip .cntimer-shell:has(:focus-visible) .cntimer-readout {
+  font-size: min(calc(36px * var(--timer-scale)), 16vw, 24vh);
+}
+.cntimer-pip .cntimer-shell:hover .cntimer-hours,
+.cntimer-pip .cntimer-shell:has(:focus-visible) .cntimer-hours {
+  font-size: min(calc(25px * var(--timer-scale)), 11vw, 18vh);
+}
+.cntimer-launch {
+  padding: 8px 11px; gap: 6px; min-height: 36px;
+  background: #25282d; border-color: #454951; color: #e5e7ec; font-size: 13px;
+}
+.cntimer-dialog {
+  width: min(380px, 94vw); max-height: 90vh; overflow: auto;
+  border: 1px solid #41454d; border-radius: 18px; padding: 18px;
+  background: #191c22; color: #e5e7ec; box-shadow: 0 20px 60px #0007;
+  font-family: "DM Sans", "Noto Sans Thai", system-ui, sans-serif;
+}
+.cntimer-dialog::backdrop { background: #0009; backdrop-filter: blur(4px); }
+.cntimer-dialog-head { display: flex; align-items: start; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.cntimer-dialog-head h2 { margin: 0; font-size: 20px; }
+.cntimer-dialog-head p, .cntimer-message { margin: 4px 0 0; font-size: 12px; color: #a8aeba; }
+.cntimer-dialog-actions { justify-content: flex-end; margin-top: 4px; }
+.cntimer-dialog .cntimer-textbtn { background: #292b2e; color: #c7c9d0; }
+.cntimer-message:empty { display: none; }
+EOF
