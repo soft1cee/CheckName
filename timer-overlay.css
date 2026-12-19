@@ -88,3 +88,6 @@
 .cntimer-dialog .cntimer-textbtn { background: #292b2e; color: #c7c9d0; }
 .cntimer-message:empty { display: none; }
 EOF
+
+#checkname-timer-launch[hidden] { display: none !important; }
+#checkname-timer-launch:not(.cntimer-in-header) { position: fixed; right: 20px; bottom: 20px; z-index: 80; }

@@ -192,7 +192,7 @@
       const win = await window.documentPictureInPicture.requestWindow({width: Math.round(300 * scale / 100), height: Math.round(210 * scale / 100)});
       pip = win;
       const css = win.document.createElement('link');
-      css.rel = 'stylesheet'; css.href = new URL('timer-overlay.css?v=2', document.baseURI).href;
+      css.rel = 'stylesheet'; css.href = new URL('timer-overlay.css?v=3', document.baseURI).href;
       win.document.head.append(css);
       win.document.body.style.cssText = 'margin:0;background:#121313;overflow:auto;';
       const root = win.document.createElement('div');
@@ -208,11 +208,11 @@
     const host = document.querySelector('.dashboard-header-actions') || document.querySelector('.main .top');
     if (!host) return;
     installed = true;
-    const launch = document.createElement('button');
+    const launch = document.getElementById('checkname-timer-launch') || document.createElement('button');
     launch.type = 'button'; launch.className = 'cntimer-launch';
     launch.innerHTML = svg('timer') + '<span>Timer</span>';
     launch.title = 'ตัวจับเวลา';
-    host.prepend(launch);
+    launch.hidden = false; launch.classList.add("cntimer-in-header"); host.prepend(launch);
     dialog = document.createElement('dialog'); dialog.className = 'cntimer-dialog';
     dialog.innerHTML = '<div class="cntimer-dialog-head"><div><h2>ตัวจับเวลา</h2><p>นับถอยหลังหรือจับเวลาแบบหน้าต่างลอย</p></div>' +
       '<button type="button" class="cntimer-textbtn" data-cnclose>ปิด</button></div>' +
@@ -221,7 +221,7 @@
       '<p class="cntimer-message" role="status"></p>';
     document.body.append(dialog);
     mount(dialog.querySelector('.cntimer-main-root'), false);
-    launch.onclick = () => { dialog.querySelector('.cntimer-message').textContent = ''; dialog.showModal(); };
+    window.openCheckNameTimer = launch.onclick = () => { dialog.querySelector('.cntimer-message').textContent = ''; if(!dialog.open) dialog.showModal(); };
     dialog.querySelector('[data-cnclose]').onclick = () => dialog.close();
     dialog.querySelector('[data-cnpip]').onclick = openPip;
     setInterval(tick, 200);
